@@ -6,11 +6,7 @@ var player_position : Vector2
 var explosion_position : Vector2
 
 
-func _ready() -> void:
-		SignalBus.bullet_last_position.connect(a)
 
-func a(bullet_pos_local):
-	explosion_position = bullet_pos_local
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()

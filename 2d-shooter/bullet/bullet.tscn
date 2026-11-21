@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dux0fglknt4sc"]
 
 [ext_resource type="Texture2D" uid="uid://c0hdmqkekxkr6" path="res://resourcen/pictures/bullet_animation/bullet1.png" id="1_2b2rl"]
-[ext_resource type="Script" uid="uid://cmrxk21mbw7kc" path="res://bullet/bullet.gd" id="1_b7duk"]
+[ext_resource type="Script" uid="uid://dxintc0d1o5xe" path="res://bullet_scribt.cs" id="1_6wip1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tpb3x"]
 radius = 22.0
@@ -9,8 +9,9 @@ radius = 22.0
 [node name="bullet" type="RigidBody2D" unique_id=972873222]
 disable_mode = 2
 collision_layer = 8
+mass = 0.001
 gravity_scale = -8.0
-script = ExtResource("1_b7duk")
+script = ExtResource("1_6wip1")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1571146423]
 texture_filter = 1
@@ -27,3 +28,16 @@ stretch_mode = 1
 position = Vector2(0.5, -0.75)
 scale = Vector2(0.33, 0.08)
 shape = SubResource("CircleShape2D_tpb3x")
+
+[node name="explosion_time" type="Timer" parent="." unique_id=178074918]
+wait_time = 0.5
+
+[node name="Area2D" type="Area2D" parent="." unique_id=79624344]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=303864338]
+position = Vector2(0.5, -0.75)
+scale = Vector2(0.33, 0.08)
+shape = SubResource("CircleShape2D_tpb3x")
+
+[connection signal="timeout" from="explosion_time" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

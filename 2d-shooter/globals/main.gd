@@ -43,8 +43,9 @@ func lade_szene(mouse_position:Vector2):
 		
 	#explosion:
 	#instanz_explosion.position = instanz_target_symbol.position-Vector2(-15,-15)
-	await get_tree().create_timer(.5).timeout
-	add_child(instanz_explosion)
+	
+	#await get_tree().create_timer(.5).timeout
+	#add_child(instanz_explosion)
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shot"):
 		lade_szene(get_global_mouse_position())
