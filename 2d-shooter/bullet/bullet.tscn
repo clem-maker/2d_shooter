@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dux0fglknt4sc"]
 
 [ext_resource type="Texture2D" uid="uid://c0hdmqkekxkr6" path="res://resourcen/pictures/bullet_animation/bullet1.png" id="1_2b2rl"]
-[ext_resource type="Script" uid="uid://dxintc0d1o5xe" path="res://bullet_scribt.cs" id="1_6wip1"]
+[ext_resource type="Script" uid="uid://dxintc0d1o5xe" path="res://bullet/bullet_scribt.cs" id="1_6wip1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tpb3x"]
 radius = 22.0
@@ -22,7 +22,7 @@ offset_bottom = 9.0
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_2b2rl")
 expand_mode = 2
-stretch_mode = 1
+stretch_mode = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=41573039]
 position = Vector2(0.5, -0.75)
