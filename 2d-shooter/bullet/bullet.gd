@@ -24,17 +24,10 @@ func _on_timer_timeout() -> void:
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	load_explosion()
 	return
-func random_explosion_scale() -> Vector2:
-	var random_scale = randf_range(.6,1.2)
-	return Vector2(random_scale,random_scale)
-func random_explosion_rotation()-> float:
-	return randf_range(-360,360)
-func random_explosion_offset()->Vector2:
-	return Vector2(randf_range(-10,10),randf_range(-10,10))
 func randomnis_explosion_combined() ->void:
-	instanz_explosion.scale = random_explosion_scale()
-	instanz_explosion.rotation = rad_to_deg(random_explosion_rotation())
-	instanz_explosion.position += random_explosion_offset()
+	instanz_explosion.scale = randf_range(.6,1.2)
+	instanz_explosion.rotation = randf_range(-360,360)
+	instanz_explosion.position += Vector2(randf_range(-10,10),randf_range(-10,10))
 func load_explosion()->void:
 	instanz_explosion = load("uid://bjh4ennhrtdj8").instantiate()
 	instanz_explosion.position = position

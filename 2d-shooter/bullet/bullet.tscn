@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dux0fglknt4sc"]
 
 [ext_resource type="Texture2D" uid="uid://c0hdmqkekxkr6" path="res://resourcen/pictures/bullet_animation/bullet1.png" id="1_2b2rl"]
-[ext_resource type="Script" uid="uid://dxintc0d1o5xe" path="res://bullet/bullet_scribt.cs" id="1_6wip1"]
+[ext_resource type="Script" uid="uid://cmrxk21mbw7kc" path="res://bullet/bullet.gd" id="1_6wip1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tpb3x"]
 radius = 22.0
@@ -39,5 +39,8 @@ position = Vector2(0.5, -0.75)
 scale = Vector2(0.33, 0.08)
 shape = SubResource("CircleShape2D_tpb3x")
 
+[node name="Timer" type="Timer" parent="." unique_id=2046689569]
+
 [connection signal="timeout" from="explosion_time" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
