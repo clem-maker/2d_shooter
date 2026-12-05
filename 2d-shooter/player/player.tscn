@@ -555,6 +555,10 @@ mesh = SubResource("CapsuleMesh_onrkg")
 skew = 1.569051
 script = SubResource("GDScript_onrkg")
 
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D" unique_id=1731842203]
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=295199016]
 libraries/ = SubResource("AnimationLibrary_i3pqv")
 
@@ -602,3 +606,6 @@ color_initial_ramp = SubResource("Gradient_hqtel")
 
 [node name="gun_shoot_point" type="Node2D" parent="." unique_id=1183556534]
 position = Vector2(31, -8)
+
+[node name="StatusIndicator" type="StatusIndicator" parent="." unique_id=1983611614]
+tooltip = "you played my game. Congratulation mate."

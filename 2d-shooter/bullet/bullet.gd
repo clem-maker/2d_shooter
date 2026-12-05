@@ -1,14 +1,12 @@
 extends RigidBody2D
 
-
-var direction
 @export var max_despawn_time : float = .5
 @export var SPEED : float = 2 # time to despawn
-var time : float
+
+var direction
 var instanz_explosion
 
-func vec_length(dir:Vector2) ->float:
-	return sqrt((dir.x**2)  +  (dir.y**2))
+
 func _ready() ->void:
 	$Timer.wait_time = max_despawn_time
 	$Timer.start()
@@ -25,7 +23,7 @@ func _on_area_2d_body_entered(_body: Node2D) -> void:
 	load_explosion()
 	return
 func randomnis_explosion_combined() ->void:
-	instanz_explosion.scale = randf_range(.6,1.2)
+	instanz_explosion.scale *= randf_range(.6,1.2)
 	instanz_explosion.rotation = randf_range(-360,360)
 	instanz_explosion.position += Vector2(randf_range(-10,10),randf_range(-10,10))
 func load_explosion()->void:
