@@ -1,7 +1,6 @@
 extends CharacterBody2D
 const MAX_SPEED : int = 120
 const SPEED : float = 10.0
-const JUMP_FORCE : float= 30.0   # Anfangsgeschwindigkeit nach oben
 var direction : Vector2
 const BIGGEST_CAMERA_ZOOM : float = 0.5
 const SMALEST_CAMERA_ZOOM : float = 10
@@ -28,22 +27,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("left"):
 		if direction.x > -MAX_SPEED:
 			direction.x -= ( BESCHLEUNIGUNG * delta )
-	
-	
 
-		
-		
-		#direction : "+" , "-"    :
-		
 	if abs(direction.x) < 1.5:
 		direction.x = 0
-		#Global.blickrichtung = true
 	if abs(direction.y) < 1.5:
 		direction.y = 0
-		#Global.blickrichtung = false
-	
-	
-		
 	#entschleunigung
 	var moving_x = Input.is_action_pressed("right") or Input.is_action_pressed("left")
 	var moving_y = Input.is_action_pressed("up") or Input.is_action_pressed("down")
@@ -77,10 +65,9 @@ func _process(delta: float) -> void:
 				$AnimationPlayer.play("walk")
 		else:
 			$AnimationPlayer.play("slow_down")
-	else:
-		$AnimationPlayer.play("RESET")
-		#print("keine animation")
-		pass
+	else: $AnimationPlayer.play("RESET")#keine Animation
+	
+	#smoth camera
 	$Camera2D.global_position = lerp($Camera2D.global_position, global_position,clamp(0.09 * $Camera2D.zoom.x,0,1))
 	
 	Global.player_position = position

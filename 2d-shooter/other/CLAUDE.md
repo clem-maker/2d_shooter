@@ -58,6 +58,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Explosion spawning**: Both bullet and main.gd duplicate explosion logic (`randomnis_explosion_combined`, UID load). Consider consolidating.
 - **Animation**: `$AnimationPlayer.play(...)` called directly in player.gd — checks `current_animation` but not safely (the check could miss frames).
 
+## Intentional Design Decisions (do NOT "fix" these)
+
+- **Enemy kiting behavior is intentional** (`gegner/gegner.gd`, `get_gegner_movment()`): the enemy deliberately flees when the player gets closer than 340 px, approaches while the distance is between 340 and 1250 px, and stops entirely beyond 1250 px. A pure charge-at-player AI was considered boring, so the flee behavior was designed on purpose. The enemy is planned to get a weapon and attack the player in the future — keep the kiting behavior as the foundation for that (e.g. it holds its distance and shoots).
+- **Bullet speed scaling with click distance is intentional** (`bullet/bullet.gd`): `direction` is set to `Global.target_vec` and deliberately NOT normalized, so the bullet's velocity is proportional to the distance between the gun and the mouse cursor. Click far away = fast bullet, click close = slow bullet. This is a game mechanic, not a missing `.normalized()` call.
+
 ## Known Issues / Bug Flags
 
 - `player/player.gd`: `BIGGEST_CAMERA_ZOOM = 0.5` and `SMALEST_CAMERA_ZOOM = 10` are **swapped** (bigger zoom value = more zoomed in; names/consts are backwards — also the zoom direction logic inverts them).

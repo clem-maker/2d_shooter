@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="2d shooter"
-run/main_scene="res://main.tscn"
+run/main_scene="res://globals/main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=100
 run/low_processor_mode=true
@@ -25,12 +25,12 @@ boot_splash/minimum_display_time=1000
 
 Global="*uid://b1xu0vrgydbjk"
 SignalBus="*uid://b07issifrohti"
+Soundmanager="*uid://nwllxvtpepwp"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/mode=2
 window/vsync/vsync_mode=0
 
 [dotnet]
@@ -40,6 +40,7 @@ project/assembly_name="2d shooter"
 [file_customization]
 
 folder_colors={
+"res://other/": "gray",
 "res://resourcen/": "red"
 }
 
@@ -341,7 +342,7 @@ fullscreen_switch={
 [physics]
 
 2d/run_on_separate_thread=true
-common/physics_ticks_per_second=200
+common/physics_ticks_per_second=100
 3d/physics_engine="Jolt Physics"
 2d/default_gravity_vector=Vector2(0, 0)
 
