@@ -606,6 +606,3 @@ color_initial_ramp = SubResource("Gradient_hqtel")
 
 [node name="gun_shoot_point" type="Node2D" parent="." unique_id=1183556534]
 position = Vector2(31, -8)
-
-[node name="StatusIndicator" type="StatusIndicator" parent="." unique_id=1983611614]
-tooltip = "you played my game. Congratulation mate."

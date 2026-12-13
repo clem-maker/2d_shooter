@@ -19,6 +19,7 @@ scale = Vector2(0.33, 0.33)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_v5qxm")
+max_distance_chasing = 345.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=104319480]
 shape = SubResource("CapsuleShape2D_t3vge")

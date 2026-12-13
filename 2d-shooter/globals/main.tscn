@@ -50,3 +50,5 @@ position = Vector2(12830, 0)
 
 [node name="wand_oben_unten2" parent="world_barriers" unique_id=869716640 instance=ExtResource("5_lquwl")]
 position = Vector2(0, 7230)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1097020588]
