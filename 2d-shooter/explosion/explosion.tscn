@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://rxf4cgq0h81u" path="res://resourcen/pictures/expolsion_animation/explosion-8.png.png" id="9_yiuwl"]
 [ext_resource type="Texture2D" uid="uid://coei7mkeispna" path="res://resourcen/pictures/expolsion_animation/explosion-9.png.png" id="10_nlxcw"]
 [ext_resource type="Texture2D" uid="uid://bu5har7w63gup" path="res://resourcen/pictures/expolsion_animation/explosion-10.png.png" id="11_lj2cr"]
-[ext_resource type="AudioStream" uid="uid://b1bgugvf6cxb2" path="res://resourcen/sounds/609588__unfa__firecracker-explosion.wav" id="13_xev5a"]
+[ext_resource type="AudioStream" uid="uid://b1bgugvf6cxb2" path="res://resourcen/sounds/soundeffects/609588__unfa__firecracker-explosion.wav" id="13_xev5a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vxas0"]
 radius = 7.0
@@ -84,3 +84,4 @@ stream = SubResource("AudioStreamRandomizer_sirvx")
 volume_db = -10.0
 pitch_scale = 0.5
 autoplay = true
+bus = &"vfx"
