@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://0ojt0rjvtitd" path="res://gegner/gegner.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b7g2m6uv5ur8p" path="res://walls/wand_rechts_links.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bvi1csimdej5b" path="res://walls/wand_oben_unten.tscn" id="5_lquwl"]
-[ext_resource type="AudioStream" uid="uid://dcxqc8w7hjixu" path="res://resourcen/sounds/music/Juhani Junkala [Retro Game Music Pack] Title Screen.wav" id="6_7kagt"]
 
 [node name="main" type="Node2D" unique_id=1096928505]
 script = ExtResource("1_0xm2m")
@@ -51,10 +50,3 @@ position = Vector2(12830, 0)
 
 [node name="wand_oben_unten2" parent="world_barriers" unique_id=869716640 instance=ExtResource("5_lquwl")]
 position = Vector2(0, 7230)
-
-[node name="backgroundmusik" type="AudioStreamPlayer" parent="." unique_id=1097020588]
-stream = ExtResource("6_7kagt")
-volume_db = -10.0
-autoplay = true
-mix_target = 2
-bus = &"music"

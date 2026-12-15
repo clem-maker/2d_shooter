@@ -24,10 +24,10 @@ func _on_area_2d_body_entered(_body: Node2D) -> void:
 	return
 func randomnis_explosion_combined() ->void:
 	instanz_explosion.scale *= randf_range(.6,1.2)
-	instanz_explosion.rotation = randf_range(-360,360)
+	instanz_explosion.rotation = randf()*TAU
 	instanz_explosion.position += Vector2(randf_range(-10,10),randf_range(-10,10))
 func load_explosion()->void:
-	instanz_explosion = load("uid://bjh4ennhrtdj8").instantiate()
+	instanz_explosion = preload("uid://bjh4ennhrtdj8").instantiate()
 	instanz_explosion.position = position
 	randomnis_explosion_combined()
 	add_sibling(instanz_explosion)

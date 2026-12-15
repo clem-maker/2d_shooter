@@ -21,11 +21,14 @@ boot_splash/image="uid://co1apscdxny5d"
 config/icon="uid://co1apscdxny5d"
 boot_splash/minimum_display_time=1000
 
+[audio]
+
+buses/default_bus_layout="uid://bbsn8hvvhsj1c"
+
 [autoload]
 
 Global="*uid://b1xu0vrgydbjk"
-SignalBus="*uid://b07issifrohti"
-Soundmanager="*uid://nwllxvtpepwp"
+SoundManager="*uid://b2kydfamus535"
 
 [display]
 

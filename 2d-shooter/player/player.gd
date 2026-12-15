@@ -55,8 +55,7 @@ func _process(delta: float) -> void:
 	# jeden Frame smooth zum Ziel gleiten
 	$Camera2D.zoom = lerp($Camera2D.zoom, zoom_goal, 0.1)
 			
-			
-			
+
 	#animation
 	if direction != Vector2.ZERO:
 		if Input.is_action_pressed("down") or Input.is_action_pressed("right") or\
