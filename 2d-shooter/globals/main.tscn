@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b0kxprreiuwlf"]
 
 [ext_resource type="Script" uid="uid://cqxnlay28s34w" path="res://globals/main.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://b4al3dwnpd05u" path="res://player/player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://0ojt0rjvtitd" path="res://gegner/gegner.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://b7g2m6uv5ur8p" path="res://walls/wand_rechts_links.tscn" id="4_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://bvi1csimdej5b" path="res://walls/wand_oben_unten.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b4al3dwnpd05u" path="res://scenes/player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://0ojt0rjvtitd" path="res://scenes/gegner/gegner.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b7g2m6uv5ur8p" path="res://scenes/walls/wand_rechts_links.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bvi1csimdej5b" path="res://scenes/walls/wand_oben_unten.tscn" id="5_lquwl"]
 
 [node name="main" type="Node2D" unique_id=1096928505]
 script = ExtResource("1_0xm2m")
@@ -12,7 +12,7 @@ script = ExtResource("1_0xm2m")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=439115359]
 offset_right = 12800.0
 offset_bottom = 7200.0
-color = Color(0.56915283, 0.6870658, 1, 1)
+color = Color(0.8491669, 0.6750244, 0, 1)
 
 [node name="player" parent="." unique_id=981906619 instance=ExtResource("1_ig7tw")]
 position = Vector2(110, 115)

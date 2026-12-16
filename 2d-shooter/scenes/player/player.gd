@@ -2,8 +2,8 @@ extends CharacterBody2D
 const MAX_SPEED : int = 120
 const SPEED : float = 10.0
 var direction : Vector2
-const BIGGEST_CAMERA_ZOOM : float = 0.5
-const SMALEST_CAMERA_ZOOM : float = 10
+const BIGGEST_CAMERA_ZOOM : float = 10
+const SMALEST_CAMERA_ZOOM : float = .5
 var is_jumping : bool = false
 const BESCHLEUNIGUNG : int = 200
 var zoom_goal : Vector2 = Vector2(1, 1)
@@ -46,10 +46,10 @@ func _process(delta: float) -> void:
 	#camer_soom
 # Zoom-Ziel setzen beim Tastendruck
 	if Input.is_action_just_pressed("soom_in"):
-		if zoom_goal.x <= SMALEST_CAMERA_ZOOM:
+		if zoom_goal.x <= BIGGEST_CAMERA_ZOOM:
 			zoom_goal *= 1.1
 	if Input.is_action_just_pressed("soom_out"):
-		if zoom_goal.x >= BIGGEST_CAMERA_ZOOM:
+		if zoom_goal.x >= SMALEST_CAMERA_ZOOM:
 			zoom_goal /= 1.1
 
 	# jeden Frame smooth zum Ziel gleiten

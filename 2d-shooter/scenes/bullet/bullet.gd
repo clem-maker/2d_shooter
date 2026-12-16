@@ -30,5 +30,5 @@ func load_explosion()->void:
 	instanz_explosion = preload("uid://bjh4ennhrtdj8").instantiate()
 	instanz_explosion.position = position
 	randomnis_explosion_combined()
-	add_sibling(instanz_explosion)
+	call_deferred("add_sibling",instanz_explosion)
 	deleting(self)
