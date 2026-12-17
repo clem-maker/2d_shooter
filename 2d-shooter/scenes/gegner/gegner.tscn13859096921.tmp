@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://0ojt0rjvtitd"]
+
+[ext_resource type="Script" uid="uid://bgpx11mds6k72" path="res://scenes/gegner/gegner.gd" id="1_v5qxm"]
+[ext_resource type="PackedScene" uid="uid://ct6n3s5pn5fea" path="res://globals/health_component.tscn" id="2_w8ppy"]
+
+[sub_resource type="GDScript" id="GDScript_wlr6a"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3vge"]
+radius = 70.0
+height = 199.99998
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_t3vge"]
+radius = 0.33
+height = 1.32
+
+[sub_resource type="SphereMesh" id="SphereMesh_tpb3x"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_twkg6"]
+
+[node name="gegner" type="CharacterBody2D" unique_id=759088574]
+scale = Vector2(0.33, 0.33)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_v5qxm")
+max_distance_chasing = 345.0
+health_component = SubResource("GDScript_wlr6a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=104319480]
+shape = SubResource("CapsuleShape2D_t3vge")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1944468801]
+disable_mode = 1
+collision_layer = 65535
+collision_mask = 65535
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1622967586]
+shape = SubResource("CapsuleShape2D_t3vge")
+debug_color = Color(0.74318856, 0.29270464, 0.8970031, 0.41960785)
+
+[node name="koerper" type="MeshInstance2D" parent="." unique_id=506420565]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0.4183378, -0.49998665)
+scale = Vector2(200.75253, 150.50002)
+mesh = SubResource("CapsuleMesh_t3vge")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1368963714]
+position = Vector2(0.5000031, -0.49998665)
+scale = Vector2(201, 150.50002)
+
+[node name="innere_kreis" type="MeshInstance2D" parent="." unique_id=882638805]
+modulate = Color(1, 0.49, 0.49, 0.06666667)
+scale = Vector2(2000, 2000)
+mesh = SubResource("SphereMesh_tpb3x")
+
+[node name="aussere_kreis" type="MeshInstance2D" parent="." unique_id=2003791710]
+modulate = Color(1, 1, 1, 0.06666667)
+self_modulate = Color(0.17000002, 0.82016665, 1, 1)
+scale = Vector2(7250, 7250)
+mesh = SubResource("SphereMesh_twkg6")
+
+[node name="health_component" parent="." unique_id=972237189 instance=ExtResource("2_w8ppy")]
+health = 3
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

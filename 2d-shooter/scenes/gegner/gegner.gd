@@ -5,6 +5,8 @@ var on_Screen : bool = false
 @export_group("chasing")
 @export var min_distance_chasing : float = 320
 @export var max_distance_chasing : float = 360
+
+@export var health_component : Resource
 func _ready() -> void:
 	pass
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
@@ -13,6 +15,7 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	on_Screen = false
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	print("Enemy hit")
+	$health_component.health -=1
 func get_player_distance() -> Vector2:
 	var player_position = Global.player_position #ziel
 	var gegner_position = position #position
@@ -28,6 +31,10 @@ func get_gegner_movment()->Vector2:
 		else: return Vector2.ZERO
 	else:return Vector2.ZERO# no mevment if player is out of reach
 func _physics_process(_delta: float) -> void:
+	is_dead()
 	direction = get_player_distance()
 	velocity = get_gegner_movment()
 	move_and_slide()
+func is_dead()->void:
+	if $health_component.health == 0:
+		queue_free()

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ct6n3s5pn5fea"]
+
+[ext_resource type="Script" uid="uid://dbowcst6gyqhb" path="res://costum resouse/health_component.gd" id="1_k7g8i"]
+
+[node name="health_component" type="Node" unique_id=972237189]
+script = ExtResource("1_k7g8i")
+
+[connection signal="died" from="." to="." method="_on_died"]
