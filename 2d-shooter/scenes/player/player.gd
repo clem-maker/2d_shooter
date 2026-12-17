@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var SPEED : float = 120
+@export var SPEED : float = 1
 var direction : Vector2
 const BIGGEST_CAMERA_ZOOM : float = 10
 const SMALEST_CAMERA_ZOOM : float = .5
@@ -11,20 +11,9 @@ var facing_right : bool
 
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_pressed("down"):
-		direction.y = SPEED
-	if Input.is_action_pressed("up"):
-		direction.y = -SPEED
-	if Input.is_action_pressed("right"):
-		direction.x = SPEED
-	if Input.is_action_pressed("left"):
-		direction.x = -SPEED
-	if Input.is_action_pressed("right"):
-		scale.x = abs(scale.x)
-	elif Input.is_action_pressed("left"):
-		#print(scale.x)
-		scale.x = -abs(scale.x)
-		#print(scale.x)
+	direction = Input.get_vector("left", "right", "up", "down")
+	if Input.is_action_pressed("right"):scale.x = abs(scale.x)
+	elif Input.is_action_pressed("left"):scale.x = -abs(scale.x)
 func _process(_delta: float) -> void:
 	#camer_soom
 # Zoom-Ziel setzen beim Tastendruck
@@ -53,14 +42,14 @@ func _process(_delta: float) -> void:
 	$Camera2D.global_position = lerp($Camera2D.global_position, global_position,clamp(0.09 * $Camera2D.zoom.x,0,1))
 	
 	Global.player_position = position
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 		#entschleunigung
 	var moving_x = Input.is_action_pressed("right") or Input.is_action_pressed("left")
 	var moving_y = Input.is_action_pressed("up") or Input.is_action_pressed("down")
-
-	if not moving_x:direction.x *= 0.8
-	if not moving_y:direction.y *= 0.8
-	velocity = direction.normalized()  * delta 
+	#if not moving_x:direction.x *= 0.8
+	#if not moving_y:direction.y *= 0.8
+	
+	velocity = direction.normalized() *SPEED
 	move_and_slide()
 	#collision
 	#if not test_move(global_transform,velocity):

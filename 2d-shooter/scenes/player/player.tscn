@@ -512,7 +512,7 @@ height = 56.0
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_4flbx")
-SPEED = 900.0
+SPEED = 1500.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1162244839]
 scale = Vector2(2, 2)
