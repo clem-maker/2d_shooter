@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://0ojt0rjvtitd"]
 
 [ext_resource type="Script" uid="uid://bgpx11mds6k72" path="res://scenes/gegner/gegner.gd" id="1_v5qxm"]
+[ext_resource type="PackedScene" uid="uid://ct6n3s5pn5fea" path="res://globals/health_component.tscn" id="2_w8ppy"]
+
+[sub_resource type="GDScript" id="GDScript_wlr6a"]
+script/source = "class_name resource_health
+extends Resource
+@export var health : int = 3
+
+func hit(_name)->void:
+	health -= 1
+"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3vge"]
 radius = 70.0
@@ -20,6 +30,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_v5qxm")
 max_distance_chasing = 345.0
+health_component = SubResource("GDScript_wlr6a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=104319480]
 shape = SubResource("CapsuleShape2D_t3vge")
@@ -53,6 +64,9 @@ modulate = Color(1, 1, 1, 0.06666667)
 self_modulate = Color(0.17000002, 0.82016665, 1, 1)
 scale = Vector2(7250, 7250)
 mesh = SubResource("SphereMesh_twkg6")
+
+[node name="health_component" parent="." unique_id=972237189 instance=ExtResource("2_w8ppy")]
+health = 3
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
