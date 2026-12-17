@@ -3,14 +3,6 @@
 [ext_resource type="Script" uid="uid://bgpx11mds6k72" path="res://scenes/gegner/gegner.gd" id="1_v5qxm"]
 [ext_resource type="PackedScene" uid="uid://ct6n3s5pn5fea" path="res://globals/health_component.tscn" id="2_w8ppy"]
 
-[sub_resource type="GDScript" id="GDScript_wlr6a"]
-script/source = "class_name resource_health
-extends Resource
-@export var health : int = 3
-
-func hit(_name)->void:
-	health -= 1
-"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3vge"]
 radius = 70.0
@@ -30,7 +22,6 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_v5qxm")
 max_distance_chasing = 345.0
-health_component = SubResource("GDScript_wlr6a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=104319480]
 shape = SubResource("CapsuleShape2D_t3vge")
