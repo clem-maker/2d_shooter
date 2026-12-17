@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfijoq0e5ancj" path="res://scenes/player/player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://ct6n3s5pn5fea" path="res://costum resouse/health_component.tscn" id="3_gmlin"]
 [ext_resource type="Texture2D" uid="uid://cf6rkoswyx2cm" path="res://resourcen/pictures/qualm.png" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://ddho3fmdjgw" path="res://scenes/player/player_health.gd" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sh265"]
 
@@ -503,10 +504,15 @@ _data = {
 [sub_resource type="Gradient" id="Gradient_hqtel"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5882353)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lvxji"]
+radius = 18.0
+height = 56.0
+
 [node name="player" type="CharacterBody2D" unique_id=981906619]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 9
 script = ExtResource("1_4flbx")
+SPEED = 900.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1162244839]
 scale = Vector2(2, 2)
@@ -604,3 +610,23 @@ position = Vector2(31, -8)
 
 [node name="health_component" parent="." unique_id=972237189 instance=ExtResource("3_gmlin")]
 health = 5
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=1146957886]
+follow_viewport_enabled = true
+
+[node name="player_health" type="Label" parent="ui" unique_id=1605561676]
+offset_left = -596.0
+offset_top = -327.0
+offset_right = -556.0
+offset_bottom = -304.0
+text = "health:"
+script = ExtResource("4_lvxji")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=131106179]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=425698600]
+shape = SubResource("CapsuleShape2D_lvxji")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

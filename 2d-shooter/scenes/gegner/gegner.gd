@@ -13,9 +13,10 @@ func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	on_Screen = true
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	on_Screen = false
-func _on_area_2d_body_entered(_body: Node2D) -> void:
-	print("Enemy hit")
-	$health_component.health -=1
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	print(body.name," hit enemy")
+	if body.name == "bullet":
+		$health_component.health -=1
 func get_player_distance() -> Vector2:
 	var player_position = Global.player_position #ziel
 	var gegner_position = position #position

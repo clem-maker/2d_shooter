@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://0ojt0rjvtitd"]
 
 [ext_resource type="Script" uid="uid://bgpx11mds6k72" path="res://scenes/gegner/gegner.gd" id="1_v5qxm"]
-[ext_resource type="PackedScene" uid="uid://ct6n3s5pn5fea" path="res://globals/health_component.tscn" id="2_w8ppy"]
-
+[ext_resource type="PackedScene" uid="uid://ct6n3s5pn5fea" path="res://costum resouse/health_component.tscn" id="2_w8ppy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3vge"]
 radius = 70.0
@@ -19,7 +18,7 @@ height = 1.32
 [node name="gegner" type="CharacterBody2D" unique_id=759088574]
 scale = Vector2(0.33, 0.33)
 collision_layer = 2
-collision_mask = 5
+collision_mask = 3
 script = ExtResource("1_v5qxm")
 max_distance_chasing = 345.0
 
