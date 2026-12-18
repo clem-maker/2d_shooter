@@ -1,11 +1,9 @@
 extends CharacterBody2D
 
-@export var SPEED : float = 1
+@export var SPEED : float = 1000
 var direction : Vector2
 const BIGGEST_CAMERA_ZOOM : float = 10
 const SMALEST_CAMERA_ZOOM : float = .5
-var is_jumping : bool = false
-#const BESCHLEUNIGUNG : int = 200
 var zoom_goal : Vector2 = Vector2(1, 1)
 var facing_right : bool
 
@@ -42,8 +40,8 @@ func _process(_delta: float) -> void:
 	Global.player_position = position
 func _physics_process(_delta: float) -> void:
 #region direction_facing
-	if Input.is_action_pressed("right"):scale.x = abs(scale.x)
-	elif Input.is_action_pressed("left"):scale.x = -abs(scale.x)
+	if Input.is_action_pressed("right"):$body.scale = Vector2(40,30)
+	elif Input.is_action_pressed("left"):$body.scale = Vector2(-40,30)
 #endregion
 #region Deaceleration
 		#entschleunigung
