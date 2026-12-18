@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cmrxk21mbw7kc" path="res://scenes/bullet/bullet.gd" id="1_6wip1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tpb3x"]
-radius = 22.0
+radius = 16.957104
 
 [node name="bullet" type="RigidBody2D" unique_id=972873222]
 disable_mode = 2
@@ -16,11 +16,13 @@ script = ExtResource("1_6wip1")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1571146423]
 texture_filter = 1
-offset_left = -8.0
-offset_top = -3.0
-offset_right = 31.0
-offset_bottom = 9.0
-scale = Vector2(0.4, 0.4)
+offset_left = -5.0
+offset_top = -2.5
+offset_right = 34.0
+offset_bottom = 9.5
+scale = Vector2(0.3, 0.3)
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1)
 texture = ExtResource("1_2b2rl")
 expand_mode = 2
 stretch_mode = 2

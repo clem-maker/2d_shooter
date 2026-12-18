@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf6rkoswyx2cm"
-path="res://.godot/imported/qualm.png-f2defe1f9eb1108dc8a6530ea54352f7.ctex"
+uid="uid://co1apscdxny5d"
+path="res://.godot/imported/target.png-d0cf1280c6d07772c88ec083eb882741.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resourcen/pictures/qualm.png"
-dest_files=["res://.godot/imported/qualm.png-f2defe1f9eb1108dc8a6530ea54352f7.ctex"]
+source_file="res://resourcen/pictures/bullet_animation/target.png"
+dest_files=["res://.godot/imported/target.png-d0cf1280c6d07772c88ec083eb882741.ctex"]
 
 [params]
 
