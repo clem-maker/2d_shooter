@@ -12,8 +12,6 @@ var facing_right : bool
 
 func _input(_event: InputEvent) -> void:
 	direction = Input.get_vector("left", "right", "up", "down")
-	if Input.is_action_pressed("right"):scale.x = abs(scale.x)
-	elif Input.is_action_pressed("left"):scale.x = -abs(scale.x)
 func _process(_delta: float) -> void:
 	#camer_soom
 # Zoom-Ziel setzen beim Tastendruck
@@ -43,23 +41,21 @@ func _process(_delta: float) -> void:
 	
 	Global.player_position = position
 func _physics_process(_delta: float) -> void:
+#region direction_facing
+	if Input.is_action_pressed("right"):scale.x = abs(scale.x)
+	elif Input.is_action_pressed("left"):scale.x = -abs(scale.x)
+#endregion
+#region Deaceleration
 		#entschleunigung
 	var moving_x = Input.is_action_pressed("right") or Input.is_action_pressed("left")
 	var moving_y = Input.is_action_pressed("up") or Input.is_action_pressed("down")
-	#if not moving_x:direction.x *= 0.8
-	#if not moving_y:direction.y *= 0.8
-	
+	if not moving_x:direction.x *= 0.8
+	if not moving_y:direction.y *= 0.8
+#endregion
+#region moving
 	velocity = direction.normalized() *SPEED
 	move_and_slide()
-	#collision
-	#if not test_move(global_transform,velocity):
-	#	position+= velocity
-	#else:
-	#	if not test_move(global_transform, Vector2(velocity.x, 0)):
-	#		position += Vector2(velocity.x, 0)
-	#	if not test_move(global_transform, Vector2(0, velocity.y)):
-	#		position += Vector2(0,velocity.y)
-	#var kollision = move_and_collide(velocity)
+#endregion
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "bullet":
 		$health_component.health -= 1
